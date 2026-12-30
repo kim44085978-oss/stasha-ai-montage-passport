@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>✦ Stasha AI · Паспорт дорогого AI-монтажа (4 варианта)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plum: #231117;
+    --plum2: #2B151D;
+    --plum3: #351A24;
+    --milk: #FAF4EC;
+    --gold: #E4C287;
+    --card: #FFFFFF;
+    --ink: #241218;
+    --muted: #614D54;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--plum);
+    color: var(--milk);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(35, 17, 23, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(228, 194, 135, 0.22);
+    padding: 14px 20px;
+  }
+  .topbar-inner {
+    max-width: 1120px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+  }
+  .brand { font-weight: 800; font-size: 15px; color: var(--gold); letter-spacing: 0.03em; }
+  .progress-pill {
+    font-size: 13px; font-weight: 600; color: var(--milk);
+    background: var(--plum3); padding: 6px 14px; border-radius: 999px;
+    border: 1px solid rgba(228, 194, 135, 0.28);
+  }
+  .tg-link {
+    text-decoration: none; font-size: 13px; font-weight: 700;
+    color: var(--plum); background: var(--gold);
+    padding: 7px 14px; border-radius: 999px;
+  }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 80px; }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 28px;
+    align-items: center;
+    margin-bottom: 34px;
+  }
+  @media (max-width: 780px) { .hero { grid-template-columns: 1fr; } }
+  .kicker {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 12px;
+  }
+  h1 {
+    margin: 0 0 14px; font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.06; font-weight: 800; color: var(--milk);
+  }
+  h1 em {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic; font-weight: 700; color: var(--gold); font-size: 1.16em;
+  }
+  .hero p { margin: 0; color: rgba(250, 244, 236, 0.84); font-size: 16px; }
+
+  /* Crystal-clear face with silky feather dissolve at all 4 edges (NO square box, NO dark veil over face!) */
+  .portrait-wrap {
+    position: relative;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+  .portrait-wrap img {
+    width: 100%;
+    display: block;
+    -webkit-mask-image:
+      radial-gradient(ellipse 64% 62% at 50% 42%, #000 54%, rgba(0,0,0,0.65) 72%, transparent 95%);
+    mask-image:
+      radial-gradient(ellipse 64% 62% at 50% 42%, #000 54%, rgba(0,0,0,0.65) 72%, transparent 95%);
+  }
+
+  .steps-bar {
+    background: var(--plum2);
+    border: 1px solid rgba(228, 194, 135, 0.2);
+    border-radius: 20px; padding: 16px 18px; margin-bottom: 34px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  }
+  @media (max-width: 780px) { .steps-bar { grid-template-columns: 1fr 1fr; } }
+  .step-item {
+    display: flex; align-items: flex-start; gap: 10px; cursor: pointer;
+    padding: 10px 12px; border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(228, 194, 135, 0.14);
+    font-size: 13px; color: var(--milk);
+  }
+  .step-item.done { background: rgba(38, 99, 75, 0.35); border-color: rgba(228, 194, 135, 0.5); }
+  .step-check {
+    width: 20px; height: 20px; border-radius: 6px; flex-shrink: 0;
+    border: 1.5px solid var(--gold); display: grid; place-items: center;
+    font-size: 12px; font-weight: 800; color: var(--plum);
+  }
+  .step-item.done .step-check { background: var(--gold); }
+
+  .sec-title {
+    font-size: 20px; font-weight: 800; color: var(--milk); margin: 0 0 6px;
+  }
+  .sec-sub {
+    font-size: 14px; color: rgba(250, 244, 236, 0.72); margin: 0 0 18px;
+  }
+
+  /* VISUAL GALLERY OF ALL 4 REELS STYLES */
+  .gallery-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  @media (max-width: 900px) { .gallery-4 { grid-template-columns: repeat(2, 1fr); } }
+
+  .style-tile {
+    cursor: pointer;
+    background: var(--plum2);
+    border: 2px solid rgba(228, 194, 135, 0.18);
+    border-radius: 20px;
+    padding: 10px;
+    transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+    text-align: left;
+  }
+  .style-tile:hover { transform: translateY(-3px); border-color: rgba(228, 194, 135, 0.55); }
+  .style-tile.active {
+    border-color: var(--gold);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(228, 194, 135, 0.35);
+  }
+
+  /* Miniature 9:16 Reels mockup inside each tile */
+  .reel-mock {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #14080d;
+  }
+  .reel-mock img.bg-photo {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  }
+  .reel-mock .rm-tint {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 62%;
+    pointer-events: none;
+  }
+  .reel-mock .rm-top-pill {
+    position: absolute; left: 50%; top: 13%; transform: translateX(-50%);
+    padding: 5px 12px; border-radius: 999px; font-size: 10px; font-weight: 800;
+    white-space: nowrap; box-shadow: 0 6px 14px rgba(0,0,0,0.45);
+  }
+  .reel-mock .rm-editorial {
+    position: absolute; left: 8%; right: 8%; top: 53%; text-align: center;
+  }
+  .reel-mock .rm-u {
+    font-weight: 800; font-size: 13px; letter-spacing: 0.02em; line-height: 1.05;
+    text-shadow: 0 3px 10px rgba(0,0,0,0.85);
+  }
+  .reel-mock .rm-it {
+    font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 700;
+    font-size: 24px; line-height: 0.9; text-shadow: 0 4px 12px rgba(0,0,0,0.9);
+  }
+  .reel-mock .rm-pill {
+    display: inline-block; margin-top: 8px; padding: 5px 12px; border-radius: 999px;
+    font-size: 10px; font-weight: 700; box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+  }
+  .reel-mock .rm-sub {
+    position: absolute; left: 8%; right: 8%; bottom: 18%; text-align: center;
+    font-size: 11px; font-weight: 700; color: #FFFDF6;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.95);
+  }
+
+  .tile-meta {
+    padding: 10px 4px 4px;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  }
+  .tile-name { font-size: 13.5px; font-weight: 800; color: var(--milk); }
+  .tile-badge {
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    background: rgba(228, 194, 135, 0.14); color: var(--gold);
+  }
+  .style-tile.active .tile-badge { background: var(--gold); color: var(--plum); }
+
+  /* Active passport detail card */
+  .passport-card {
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 24px;
+    padding: 26px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    display: none;
+  }
+  .passport-card.active { display: grid; grid-template-columns: 270px 1fr; gap: 26px; align-items: start; }
+  @media (max-width: 860px) { .passport-card.active { grid-template-columns: 1fr; } }
+
+  .big-mock-col { display: flex; flex-direction: column; gap: 10px; }
+  .big-mock-col .reel-mock { border-radius: 18px; box-shadow: 0 18px 40px rgba(35, 17, 23, 0.25); }
+  .big-mock-col .rm-top-pill { font-size: 12px; padding: 6px 14px; }
+  .big-mock-col .rm-u { font-size: 16px; }
+  .big-mock-col .rm-it { font-size: 32px; }
+  .big-mock-col .rm-pill { font-size: 12px; padding: 6px 14px; }
+  .big-mock-col .rm-sub { font-size: 13px; }
+
+  .p-head h2 { margin: 0 0 6px; font-size: 24px; font-weight: 800; color: var(--ink); }
+  .p-head p { margin: 0; font-size: 14.5px; color: var(--muted); }
+  .swatches { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 18px; }
+  .swatch {
+    display: flex; align-items: center; gap: 7px;
+    padding: 6px 11px; border-radius: 10px; background: #F7F3EE;
+    font-size: 12px; font-weight: 700; color: var(--ink);
+  }
+  .swatch i { width: 16px; height: 16px; border-radius: 5px; display: inline-block; border: 1px solid rgba(0,0,0,0.12); }
+
+  .prompt-wrap { background: #231117; color: #FAF4EC; border-radius: 18px; padding: 18px 20px; }
+  .prompt-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    margin-bottom: 12px; flex-wrap: wrap;
+  }
+  .prompt-label { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
+  .copy-btn {
+    cursor: pointer; border: none; border-radius: 999px;
+    background: var(--gold); color: var(--plum);
+    padding: 9px 18px; font-size: 13px; font-weight: 800; font-family: inherit;
+  }
+  .copy-btn:hover { filter: brightness(1.06); }
+  pre {
+    margin: 0; white-space: pre-wrap; word-break: break-word;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.8px; line-height: 1.52; color: #FAF4EC;
+  }
+
+  .footer-cta {
+    margin-top: 34px; background: var(--plum2);
+    border: 1px solid rgba(228, 194, 135, 0.24);
+    border-radius: 22px; padding: 22px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .footer-cta strong { display: block; font-size: 17px; color: var(--gold); margin-bottom: 4px; }
+  .footer-cta span { font-size: 14px; color: rgba(250, 244, 236, 0.8); }
+
+  .toast {
+    position: fixed; bottom: 20px; right: 20px;
+    background: var(--gold); color: var(--plum);
+    padding: 10px 18px; border-radius: 999px;
+    font-weight: 800; font-size: 13px;
+    opacity: 0; pointer-events: none; transition: .2s;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">✦ Stasha AI</div>
+    <div class="progress-pill" id="progPill">Настроено: 0 из 4 шагов</div>
+    <a class="tg-link" href="https://t.me/stashaai" target="_blank" rel="noopener">Канал @stashaai ↗</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="kicker">✦ Интерактивный паспорт стиля · 4 визуальных варианта</div>
+      <h1>Паспорт дорогого <em>AI-монтажа</em></h1>
+      <p>Посмотрите на 4 готовых визуальных стиля ниже, выберите тот, который лучше всего ложится на ваш блог, и скопируйте его готовый паспорт в 1 клик. Вся картинка собирается по одной команде без визуального шума.</p>
+    </div>
+    <div class="portrait-wrap">
+      <img src="assets/cyber-stasha.jpg" alt="Stasha AI" />
+    </div>
+  </section>
+
+  <section class="steps-bar" id="stepsBar">
+    <div class="step-item" data-step="0" onclick="toggleStep(0)"><div class="step-check"></div><span>01 → Сравните 4 визуальных стиля ниже</span></div>
+    <div class="step-item" data-step="1" onclick="toggleStep(1)"><div class="step-check"></div><span>02 → Нажмите на понравившийся макет</span></div>
+    <div class="step-item" data-step="2" onclick="toggleStep(2)"><div class="step-check"></div><span>03 → Скопируйте готовый паспорт в 1 клик</span></div>
+    <div class="step-item" data-step="3" onclick="toggleStep(3)"><div class="step-check"></div><span>04 → Соберите первый ролик по 1 команде</span></div>
+  </section>
+
+  <h2 class="sec-title">Выберите визуальный стиль монтажа</h2>
+  <p class="sec-sub">Нажмите на любую карточку, чтобы открыть её крупное превью и скопировать готовый паспорт стиля.</p>
+
+  <div class="gallery-4" id="gallery4"></div>
+  <div id="cardsHost"></div>
+
+  <section class="footer-cta">
+    <div>
+      <strong>✦ Больше систем для дорогого контента с ИИ</strong>
+      <span>Готовые связки, разборы алгоритмов и инструменты в канале CTRL + AI + STASHA</span>
+    </div>
+    <a class="tg-link" href="https://t.me/stashaai" target="_blank" rel="noopener">Перейти в @stashaai ↗</a>
+  </section>
+</div>
+
+<div class="toast" id="toast">Паспорт скопирован</div>
+
+<script>
+const STYLES = [
+  {
+    id: 0,
+    short: "01 · Эспрессо",
+    title: "01 · Теплый эспрессо (Мокко)",
+    desc: "Журнальный кофейно-шоколадный люкс, статус и спокойная уверенность. Идеально для экспертов, продюсеров и премиальных услуг.",
+    tintCss: "linear-gradient(to bottom, rgba(30,22,19,0) 0%, rgba(30,22,19,0.48) 45%, rgba(30,22,19,0.90) 100%)",
+    pillBg: "rgba(30, 22, 19, 0.92)",
+    textCol: "#FAF5EE",
+    accentCol: "#E6C394",
+    swatches: [
+      ["#1E1613", "Эспрессо #1E1613"],
+      ["#FAF5EE", "Молоко #FAF5EE"],
+      ["#FCE8C8", "Крем за головой #FCE8C8"],
+      ["#E6C394", "Теплое золото #E6C394"]
+    ],
+    prompt: `БАЗОВЫЙ ПАСПОРТ AI-МОНТАЖА: ТЕПЛЫЙ ЭСПРЕССО
+
+1. ЧИСТЫЙ КАДР И БЕЗОПАСНЫЕ ЗОНЫ (9:16):
+- Спикер в кадре открыто, лицо не перекрывается текстом и графикой.
+- Оставляйте чистыми мертвые зоны Instagram Reels: верх 220px, низ 400px, правый край 140px (под кнопки).
+
+2. ПАЛИТРА (ТЕПЛЫЙ ЭСПРЕССО):
+- Фон плашек: глубокий эспрессо #1E1613 (полупрозрачный, без жестких рамок).
+- Основной текст: теплое молоко #FAF5EE.
+- Акцентные слова и цифры: мягкое золото #E6C394.
+
+3. СУБТИТРЫ И РИТМ:
+- Один спокойный шрифт без засечек (Inter или Montserrat), без кислотных обводок.
+- Субтитры короткими фразами по 2-4 слова строго в нижней рабочей зоне.
+- Запрет случайных стоковых картинок и резких переходов ради самой анимации.`
+  },
+  {
+    id: 1,
+    short: "02 · Терракотовый",
+    title: "02 · Теплая терракота",
+    desc: "Мягкий lifestyle, теплота и доверие. Подходит для дизайна, бьюти, психологии, гастрономии и личного бренда.",
+    tintCss: "linear-gradient(to bottom, rgba(59,28,20,0) 0%, rgba(59,28,20,0.48) 45%, rgba(59,28,20,0.90) 100%)",
+    pillBg: "rgba(59, 28, 20, 0.92)",
+    textCol: "#FAF3EB",
+    accentCol: "#E6B88A",
+    swatches: [
+      ["#3B1C14", "Терракота #3B1C14"],
+      ["#FAF3EB", "Теплый лен #FAF3EB"],
+      ["#FCE8C8", "Крем за головой #FCE8C8"],
+      ["#E6B88A", "Бронза #E6B88A"]
+    ],
+    prompt: `БАЗОВЫЙ ПАСПОРТ AI-МОНТАЖА: ТЕПЛАЯ ТЕРРАКОТА
+
+1. ЧИСТЫЙ КАДР И БЕЗОПАСНЫЕ ЗОНЫ (9:16):
+- Спикер в кадре открыто, лицо не перекрывается текстом и графикой.
+- Оставляйте чистыми мертвые зоны Instagram Reels: верх 220px, низ 400px, правый край 140px.
+
+2. ПАЛИТРА (ТЕПЛАЯ ТЕРРАКОТА):
+- Фон плашек: глубокая терракота #3B1C14 (мягкая полупрозрачность, без рамок).
+- Основной текст: теплый лен #FAF3EB.
+- Акцентные слова и цифры: мягкая бронза #E6B88A.
+
+3. СУБТИТРЫ И РИТМ:
+- Один чистый шрифт без засечек (Inter или Montserrat), без кричащих неоновых обводок.
+- Субтитры короткими фразами по 2-4 слова в нижней рабочей зоне.
+- Запрет случайных стоков и резких переходов ради самой анимации.`
+  },
+  {
+    id: 2,
+    short: "03 · Изумрудный",
+    title: "03 · Глубокий изумруд",
+    desc: "Спокойная сила, деньги и системность. Подходит для бизнеса, консалтинга, недвижимости, финансов и обучения.",
+    tintCss: "linear-gradient(to bottom, rgba(17,38,32,0) 0%, rgba(17,38,32,0.48) 45%, rgba(17,38,32,0.90) 100%)",
+    pillBg: "rgba(17, 38, 32, 0.92)",
+    textCol: "#F4F7F5",
+    accentCol: "#E4C287",
+    swatches: [
+      ["#112620", "Изумруд #112620"],
+      ["#F4F7F5", "Шелк #F4F7F5"],
+      ["#FCE8C8", "Крем за головой #FCE8C8"],
+      ["#E4C287", "Золото #E4C287"]
+    ],
+    prompt: `БАЗОВЫЙ ПАСПОРТ AI-МОНТАЖА: ГЛУБОКИЙ ИЗУМРУД
+
+1. ЧИСТЫЙ КАДР И БЕЗОПАСНЫЕ ЗОНЫ (9:16):
+- Спикер в кадре открыто, лицо не перекрывается субтитрами.
+- Оставляйте чистыми мертвые зоны Instagram Reels: верх 220px, низ 400px, правый край 140px.
+
+2. ПАЛИТРА (ГЛУБОКИЙ ИЗУМРУД):
+- Фон плашек: хвойный изумруд #112620 (без рамок и обводок).
+- Основной текст: молочный шелк #F4F7F5.
+- Акцентные слова и цифры: спокойное золото #E4C287.
+
+3. СУБТИТРЫ И РИТМ:
+- Один читаемый гротеск (Inter или Montserrat), без кислотных цветов.
+- Субтитры по 2-4 слова строго в нижней рабочей зоне.
+- Никаких случайных стоковых фото и лишних дерганых переходов.`
+  },
+  {
+    id: 3,
+    short: "04 · Грязно-голубой",
+    title: "04 · Грязно-голубой (Dusty Slate)",
+    desc: "Сдержанный техно-премиум без дешевого синего неона. Подходит для ИИ, IT, аналитики, архитектуры и мужских блогов.",
+    tintCss: "linear-gradient(to bottom, rgba(27,36,48,0) 0%, rgba(27,36,48,0.50) 45%, rgba(27,36,48,0.92) 100%)",
+    pillBg: "rgba(27, 36, 48, 0.92)",
+    textCol: "#F3F6FA",
+    accentCol: "#9AB2C9",
+    swatches: [
+      ["#1B2430", "Сланец #1B2430"],
+      ["#F3F6FA", "Молоко #F3F6FA"],
+      ["#FCE8C8", "Крем за головой #FCE8C8"],
+      ["#9AB2C9", "Пыльный голубой #9AB2C9"]
+    ],
+    prompt: `БАЗОВЫЙ ПАСПОРТ AI-МОНТАЖА: ГРЯЗНО-ГОЛУБОЙ (DUSTY SLATE)
+
+1. ЧИСТЫЙ КАДР И БЕЗОПАСНЫЕ ЗОНЫ (9:16):
+- Спикер в кадре открыто, глаза и губы всегда чистые.
+- Оставляйте чистыми мертвые зоны Instagram Reels: верх 220px, низ 400px, правый край 140px.
+
+2. ПАЛИТРА (ГРЯЗНО-ГОЛУБОЙ):
+- Фон плашек: глубокий сланец #1B2430 (без рамок и кислотного неона).
+- Основной текст: холодное молоко #F3F6FA.
+- Акцентные слова и цифры: пыльно-голубой #9AB2C9.
+
+3. СУБТИТРЫ И РИТМ:
+- Один спокойный гротеск (Inter или Montserrat).
+- Короткие субтитры по 2-4 слова в нижней рабочей зоне.
+- Без случайных стоков и резких переходов ради самой анимации.`
+  }
+];
+
+function makeMockHtml(s) {
+  return `
+    <div class="reel-mock">
+      <img class="bg-photo" src="assets/preview_stasha.jpg?v=3" alt="${s.title}" />
+      <div class="rm-top-pill" style="background:${s.pillBg};color:${s.textCol};"><span style="color:${s.accentCol};">0${s.id + 1}</span> Паспорт стиля</div>
+      <div class="rm-editorial">
+        <div class="rm-u" style="color:${s.textCol};">ВЫГЛЯДИТ</div>
+        <div class="rm-it" style="color:${s.accentCol};">Дорого</div>
+        <div class="rm-pill" style="background:${s.pillBg};color:${s.textCol};">✦ По одной команде</div>
+      </div>
+      <div class="rm-sub">задаю жесткий <span style="color:${s.accentCol};">паспорт стиля</span></div>
+    </div>
+  `;
+}
+
+const gHost = document.getElementById("gallery4");
+const cHost = document.getElementById("cardsHost");
+
+STYLES.forEach((s, i) => {
+  const tile = document.createElement("button");
+  tile.className = "style-tile" + (i === 0 ? " active" : "");
+  tile.onclick = () => openTab(i);
+  tile.innerHTML = `
+    ${makeMockHtml(s)}
+    <div class="tile-meta">
+      <span class="tile-name">${s.short}</span>
+      <span class="tile-badge">${i === 0 ? "Выбран" : "Смотреть"}</span>
+    </div>
+  `;
+  gHost.appendChild(tile);
+
+  const card = document.createElement("article");
+  card.className = "passport-card" + (i === 0 ? " active" : "");
+  card.id = `card${i}`;
+  card.innerHTML = `
+    <div class="big-mock-col">
+      ${makeMockHtml(s)}
+    </div>
+    <div>
+      <div class="p-head">
+        <h2>${s.title}</h2>
+        <p>${s.desc}</p>
+      </div>
+      <div class="swatches">
+        ${s.swatches.map(([hex, lbl]) => `<div class="swatch"><i style="background:${hex};"></i>${lbl}</div>`).join("")}
+      </div>
+      <div class="prompt-wrap">
+        <div class="prompt-top">
+          <span class="prompt-label">✦ Готовый паспорт для копирования (1 блок)</span>
+          <button class="copy-btn" onclick="copyPrompt('p${i}')">Скопировать паспорт</button>
+        </div>
+        <pre id="p${i}"></pre>
+      </div>
+    </div>
+  `;
+  card.querySelector(`#p${i}`).textContent = s.prompt;
+  cHost.appendChild(card);
+});
+
+const KEY = "stasha_pasport_steps_v1";
+const state = JSON.parse(localStorage.getItem(KEY) || "[false,false,false,false]");
+function renderSteps() {
+  let done = 0;
+  document.querySelectorAll(".step-item").forEach((el, i) => {
+    const ok = !!state[i];
+    if (ok) done++;
+    el.classList.toggle("done", ok);
+    el.querySelector(".step-check").textContent = ok ? "✓" : "";
+  });
+  document.getElementById("progPill").textContent = `Настроено: ${done} из 4 шагов`;
+}
+function toggleStep(i) {
+  state[i] = !state[i];
+  localStorage.setItem(KEY, JSON.stringify(state));
+  renderSteps();
+}
+function openTab(idx) {
+  document.querySelectorAll(".style-tile").forEach((t, i) => {
+    t.classList.toggle("active", i === idx);
+    t.querySelector(".tile-badge").textContent = i === idx ? "Выбран" : "Смотреть";
+  });
+  document.querySelectorAll(".passport-card").forEach((c, i) => c.classList.toggle("active", i === idx));
+}
+function copyPrompt(id) {
+  navigator.clipboard.writeText(document.getElementById(id).textContent);
+  const t = document.getElementById("toast");
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1800);
+}
+renderSteps();
+</script>
+</body>
+</html>
